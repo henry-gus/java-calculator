@@ -1,0 +1,19 @@
+# arquivos compilados
+*.class
+
+# diretórios de build
+bin/
+out/
+target/
+build/
+
+# logs
+*.log
+
+# IDEs
+.vscode/
+.idea/
+
+# sistema
+.DS_Store
+Thumbs.db
