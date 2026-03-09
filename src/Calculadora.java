@@ -1,66 +1,31 @@
-import java.util.Scanner;
-
-
 public class Calculadora {
-    private static Scanner scanner = new Scanner(System.in); 
-    
-    public static double calcular(double num1,double num2, String op){
+
+    public static double calcular(double num1, double num2, Operacao op) {
+
         switch (op) {
-            case "+":
+            case SOMA:
                 return num1 + num2;
 
-            case "-":
+            case SUBTRACAO:
                 return num1 - num2;
-                
-            case "*":
+
+            case MULTIPLICACAO:
                 return num1 * num2;
 
-            case "/":
+            case DIVISAO:
                 if (num2 == 0) {
-                    System.out.println("Erro: divisão por zero");
-                    return 0;
+                    throw new ArithmeticException("Divisão por zero");
                 }
                 return num1 / num2;
 
-            case "**":
-                
+            case POTENCIA:
                 return Math.pow(num1, num2);
 
-            case "//":
-                return Math.sqrt(num1); 
-        
+            case RAIZ:
+                return Math.sqrt(num1);
+
             default:
-                return 0.0;
+                throw new IllegalArgumentException("Operação inválida");
         }
-    }
-    public static void main(String[] args) throws Exception {
-        String op;
-        do {
-                System.out.println("======CALCULADORA======");
-
-                System.out.println("Operações: Adição(+) | Subtração(-) | Multiplicação (*) | Divisão (/) | Exponenciação (**) | Raiz Quadrada (//)");
-                System.out.print("Digite a operação (ou exit): ");
-                op = scanner.next();
-
-                if ("exit".equals(op)) {
-                    break;
-                }
-
-                System.out.print("Digite o primeiro número: ");
-                double num1 = scanner.nextDouble();
-
-                if ("//".equals(op)) {
-                    System.out.println(calcular(num1, num1, op));
-                    continue;
-                }
-
-                System.out.print("Digite o segundo número: ");
-                double num2 = scanner.nextDouble();
-
-                System.out.println(calcular(num1, num2, op));
-
-        } while(true);
-        
-        scanner.close();
     }
 }
